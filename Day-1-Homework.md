@@ -9,7 +9,7 @@ mkdir rmohame2-hw && cd rmohame2-hw
 2. Create a soft link to my data 
 ```
 ln -s ../../raw-data/SRR6922276*.fastq .
-``
+```
 
 3. pull `fastqc`
 ```
