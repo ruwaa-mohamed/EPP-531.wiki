@@ -12,9 +12,10 @@ mkdir rmohame2 && cd rmohame2
 ln -s ../../raw_data/Theobroma_cacao/
 ```
 
-3. pull `fastqc`
+3. pull `fastqc` and `multiqc`
 ```
 spack load fastqc
+spack load py-multiqc
 ```
 
 4. Raw data QC
