@@ -1,5 +1,3 @@
-## Welcome to the EPP-531 Day 1 In-class Wiki!
-
 ### In class part (Theobroma_cacao)
 1. Create a new repo
 ```
