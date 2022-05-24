@@ -18,5 +18,15 @@ spack load fastqc
 
 4. perform QC
 ```
-fastqc -t 4 -o ../fastqc_reports *.fastq
+fastqc -t 6 -o ../fastqc_reports SRR7774164_*_subset.fastq
+```
+
+5. Skewer
+```
+/pickett_centaur/software/skewer/skewer -t 6 -l 50 -Q 20 SRR7774164_1_subset.fastq SRR7774164_2_subset.fastq -o SRR7774164 >& SRR7774164.trim.output
+```
+
+6. QC2
+```
+fastqc -t 6 -o ../fastqc_trimmed_data/ SRR7774164-trimmed-pair*.fastq
 ```
