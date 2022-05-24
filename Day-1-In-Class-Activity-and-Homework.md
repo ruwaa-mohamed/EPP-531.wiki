@@ -12,10 +12,9 @@ mkdir rmohame2 && cd rmohame2
 ln -s ../../raw_data/Theobroma_cacao/
 ```
 
-3. pull `fastqc` and `multiqc`
+3. pull `fastqc`
 ```
 spack load fastqc
-spack load py-multiqc
 ```
 
 4. Raw data QC
@@ -46,9 +45,10 @@ cd /pickett_shared/teaching/EPP531_May2022/analyses/rmohame2
 ln -s ../../raw_data/Solenopsis_invicta/SRR6922276*.fastq .
 ```
 
-3. pull `fastqc`
+3. pull `fastqc` and `multiqc`
 ```
 spack load fastqc
+spack load py-multiqc
 ```
 
 4. Raw data QC
