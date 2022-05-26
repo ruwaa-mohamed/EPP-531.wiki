@@ -8,7 +8,10 @@ mkdir cacao && cd cacao
 
 2. Create a soft link to my sample data 
 ```
-ln -s ../../raw_data/Theobroma_cacao/SRR7774164*
+# ln -s ../../../raw_data/Theobroma_cacao/SRR7774164*
+ln -s ../../../raw_data/Theobroma_cacao/SRR7774164_1_subset.fastq
+ln -s ../../../raw_data/Theobroma_cacao/SRR7774164_2_subset.fastq
+
 ```
 
 3. pull `fastqc`
@@ -18,7 +21,7 @@ spack load fastqc
 
 4. Raw data QC
 ```
-fastqc -t 6 -o ../fastqc_reports SRR7774164_*_subset.fastq
+fastqc -t 6 -o ../../fastqc_reports SRR7774164_*_subset.fastq
 ```
 
 5. Skewer for QC
@@ -28,7 +31,12 @@ fastqc -t 6 -o ../fastqc_reports SRR7774164_*_subset.fastq
 
 6. Trimmed data QC
 ```
-fastqc -t 6 -o ../fastqc_trimmed_data/ SRR7774164-trimmed-pair*.fastq
+fastqc -t 6 -o ../../fastqc_trimmed_data/ SRR7774164-trimmed-pair*.fastq
 ```
 
-7. MultiQC
+7. MultiQC (All samples from all participants)
+```
+# spack load py-multiqc
+# multiqc ../../fastqc_reports/
+# multiqc ../../fastqc_trimmed_data/
+```
