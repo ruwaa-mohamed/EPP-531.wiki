@@ -3,11 +3,12 @@
 ```
 cd /pickett_shared/teaching/EPP531_May2022/analyses/
 mkdir rmohame2 && cd rmohame2
+mkdir cacao && cd cacao
 ```
 
 2. Create a soft link to my sample data 
 ```
-ln -s ../../raw_data/Theobroma_cacao/
+ln -s ../../raw_data/Theobroma_cacao/SRR7774164*
 ```
 
 3. pull `fastqc`
