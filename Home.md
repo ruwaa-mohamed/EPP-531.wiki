@@ -1,1 +1,9 @@
 Welcome to the EPP-531 wiki!
+
+[Day 1 in-class (Cacao)]
+
+[Day 1 Homework ()]
+
+[Day 2 in-class (Cacao)]
+
+[Day 2 Homework]
