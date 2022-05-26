@@ -2,7 +2,7 @@ Welcome to the EPP-531 wiki!
 
 [[Day 1 in-class (Cacao)]]
 
-[[Day 1&2 Homework (Solenopsis invicta)]]
+[[Day 1 & 2 Homework (Solenopsis invicta)]]
 
 [[Day 2 in-class (Cacao)]]
 
