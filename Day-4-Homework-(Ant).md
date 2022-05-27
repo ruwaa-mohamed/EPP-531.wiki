@@ -46,3 +46,26 @@ mkdir 5_vc
         -I 4_bwa/SRR6922276_sorted_dup_reads.bam \
         -O 5_vc/SRR6922276_Variant_raw.vcf
 ```
+
+8. Extracting SNPs and Indels
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -V 5_vc/SRR6922276_Variant_raw.vcf \
+        -select-type SNP \
+        -O 5_vc/SRR6922276_SNP_raw.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -V 5_vc/SRR6922276_Variant_raw.vcf \
+        -select-type INDEL \
+        -O 5_vc/SRR6922276_Indel_raw.vcf
+
+grep -v ^## 5_vc/SRR6922276_SNP_raw.vcf | wc -l 
+# 106
+
+grep -v ^## 5_vc/SRR6922276_Indel_raw.vcf | wc -l 
+# 15
+```
+
+9. 
