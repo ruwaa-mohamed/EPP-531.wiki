@@ -31,7 +31,7 @@ genome/Theobroma_cacao_criollo_chr.v2.0.fna \
 
 5. samtools flagstat
 ```
-samtools flagstat 4_bwa/SRR7774156_sorted.bam > 4_bwa/SRR7774156_sorted.stats
+samtools flagstat 4_bwa/SRR7774164_sorted.bam > 4_bwa/SRR7774164_sorted.stats
 ```
 
 6. Adding Read groups
@@ -39,10 +39,10 @@ samtools flagstat 4_bwa/SRR7774156_sorted.bam > 4_bwa/SRR7774156_sorted.stats
 spack load /3gzrtef
 java -jar /pickett_centaur/software/picard-2.27.1/picard.jar \
                 AddOrReplaceReadGroups \
-                I=4_bwa/SRR7774156_sorted.bam \
-                O=4_bwa/SRR7774156_read_groups.bam \
-                RGSM=SRR7774156 \
-                RGLB=SRR7774156 \
+                I=4_bwa/SRR7774164_sorted.bam \
+                O=4_bwa/SRR7774164_read_groups.bam \
+                RGSM=SRR7774164 \
+                RGLB=SRR7774164 \
                 RGPL=illumina \
-                RGPU=@SRR7774156.1
+                RGPU=@SRR7774164.1
 ```
