@@ -32,14 +32,16 @@ java -jar /pickett_centaur/software/picard-2.27.1/picard.jar CollectAlignmentSum
         OUTPUT=4_bwa/SRR7774164_Alignment_metrics.txt
 ```
 
-6. Variant Calling
+6. More Genome Indexing :"D
 ```
-mkdir 5_vc
-
 /pickett_centaur/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R genome/Theobroma_cacao_criollo_chr.v2.0.fna
 
 samtools faidx genome/Theobroma_cacao_criollo_chr.v2.0.fna ## [E::fai_build3_core] Failed to open FASTA index genome/Theobroma_cacao_criollo_chr.v2.0.fna.fai : Permission denied
+```
 
+7. Variant Calling
+```
+mkdir 5_vc
 /pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
         -R genome/Theobroma_cacao_criollo_chr.v2.0.fna \
         -I 4_bwa/SRR7774164_sorted_dup_reads.bam \
