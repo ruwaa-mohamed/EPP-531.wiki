@@ -73,4 +73,21 @@ grep -v "^#" 5_vc/SRR6922276_Indel_raw.vcf | wc -l
 
 9. Filtering Variants (SNPs and Indels)
 ```
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -V 5_vc/SRR6922276_SNP_raw.vcf \
+        -O 5_vc/SRR6922276_SNP_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 60.0" \
+        -filter-name "MQ_filter" -filter "MQ < 40.0" \
+        -filter-name "SOR_filter" -filter "SOR > 4.0"
+
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -V 5_vc/SRR6922276_Indel_raw.vcf \
+        -O 5_vc/SRR6922276_Indel_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 200.0" \
+        -filter-name "SOR_filter" -filter "SOR > 10.0"
 ```
