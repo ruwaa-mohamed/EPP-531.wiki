@@ -7,3 +7,5 @@ Welcome to the EPP-531 wiki!
 [[Day 2 in-class (Cacao)]]
 
 [[Day 3 Homework (Ant)]]
+
+[[Day 3 in-class (Cacao)]]
