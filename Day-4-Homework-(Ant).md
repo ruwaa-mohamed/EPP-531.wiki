@@ -38,7 +38,7 @@ java -jar /pickett_centaur/software/picard-2.27.1/picard.jar CollectAlignmentSum
 samtools faidx genome/UNIL_Sinv_3.0.fasta
 ```
 
-7. Variant Calling
+### 7. Variant Calling
 ```
 mkdir 5_vc
 /pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
@@ -89,8 +89,48 @@ grep -v "^#" 5_vc/SRR6922276_Indel_raw.vcf | wc -l
         -filter-name "QD_filter" -filter "QD < 2.0" \
         -filter-name "FS_filter" -filter "FS > 200.0" \
         -filter-name "SOR_filter" -filter "SOR > 10.0"
+```
 
-grep -v "^#" 5_vc/SRR6922276_SNP_filtered.vcf | wc -l 
+10. Removing filtered variants 
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V 5_vc/SRR6922276_SNP_filtered.vcf \
+        -O 5_vc/SRR6922276_BR_SNP_filtered.vcf
 
-grep -v "^#" 5_vc/SRR6922276_Indel_filtered.vcf | wc -l 
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V 5_vc/SRR6922276_Indel_filtered.vcf \
+        -O 5_vc/SRR6922276_BR_Indel_filtered.vcf
+
+grep -v "^#" 5_vc/SRR6922276_BR_SNP_filtered.vcf | wc -l 
+grep -v "^#" 5_vc/SRR6922276_BR_Indel_filtered.vcf | wc -l 
+```
+
+### 11. Base Recalibration
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk BaseRecalibrator \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -I 4_bwa/SRR6922276_read_groups.bam \
+        --known-sites 5_vc/SRR6922276_BR_SNP_filtered.vcf \
+        --known-sites 5_vc/SRR6922276_BR_Indel_filtered.vcf \
+        -O 5_vc/SRR6922276_Recalibration_data.table
+```
+
+12. Apply Base Recalibration
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk ApplyBQSR \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -I 4_bwa/SRR6922276_read_groups.bam \
+        -bqsr 5_vc/SRR6922276_Recalibration_data.table \
+        -O 5_vc/SRR6922276_BR_reads.bam 
+```
+
+13. Seconds VC
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+        -R genome/UNIL_Sinv_3.0.fasta \
+        -I 5_vc/SRR6922276_BR_reads.bam \
+        -O 5_vc/SRR6922276_BR_Variant_raw.g.vcf \
+        -ERC GVCF
 ```
