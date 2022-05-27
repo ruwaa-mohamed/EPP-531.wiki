@@ -43,11 +43,11 @@ samtools faidx genome/UNIL_Sinv_3.0.fasta
 mkdir 5_vc
 /pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
         -R genome/UNIL_Sinv_3.0.fasta \
-        -I 4_bwa/SRR6922276_sorted_dup_reads.bam \
+        -I 4_bwa/SRR6922276_read_groups.bam \
         -O 5_vc/SRR6922276_Variant_raw.vcf
 
 grep -v "^#" 5_vc/SRR6922276_Variant_raw.vcf | wc -l 
-# 119
+# 
 ```
 
 8. Extracting SNPs and Indels
