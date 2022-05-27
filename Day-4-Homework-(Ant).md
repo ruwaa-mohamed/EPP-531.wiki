@@ -45,6 +45,9 @@ mkdir 5_vc
         -R genome/UNIL_Sinv_3.0.fasta \
         -I 4_bwa/SRR6922276_sorted_dup_reads.bam \
         -O 5_vc/SRR6922276_Variant_raw.vcf
+
+grep -v "^##" 5_vc/SRR6922276_Variant_raw.vcf | wc -l 
+# 120
 ```
 
 8. Extracting SNPs and Indels
@@ -61,11 +64,13 @@ mkdir 5_vc
         -select-type INDEL \
         -O 5_vc/SRR6922276_Indel_raw.vcf
 
-grep -v ^## 5_vc/SRR6922276_SNP_raw.vcf | wc -l 
+grep -v "^##" 5_vc/SRR6922276_SNP_raw.vcf | wc -l 
 # 106
 
-grep -v ^## 5_vc/SRR6922276_Indel_raw.vcf | wc -l 
+grep -v "^##" 5_vc/SRR6922276_Indel_raw.vcf | wc -l 
 # 15
 ```
 
-9. 
+9. Filtering Variants (SNPs and Indels)
+```
+```
