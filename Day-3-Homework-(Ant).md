@@ -20,7 +20,7 @@ cd ..
 mkdir 4_bwa
 bwa mem -t 6 \
 genome/UNIL_Sinv_3.0.fasta \
-SRR6922276-trimmed.fastq \
+3_trimmed/SRR6922276-trimmed.fastq \
 | samtools view -bSh \
 | samtools sort  \
 -@ 6 \
