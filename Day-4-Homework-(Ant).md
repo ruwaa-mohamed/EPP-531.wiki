@@ -46,8 +46,8 @@ mkdir 5_vc
         -I 4_bwa/SRR6922276_sorted_dup_reads.bam \
         -O 5_vc/SRR6922276_Variant_raw.vcf
 
-grep -v "^##" 5_vc/SRR6922276_Variant_raw.vcf | wc -l 
-# 120
+grep -v "^#" 5_vc/SRR6922276_Variant_raw.vcf | wc -l 
+# 119
 ```
 
 8. Extracting SNPs and Indels
@@ -64,11 +64,11 @@ grep -v "^##" 5_vc/SRR6922276_Variant_raw.vcf | wc -l
         -select-type INDEL \
         -O 5_vc/SRR6922276_Indel_raw.vcf
 
-grep -v "^##" 5_vc/SRR6922276_SNP_raw.vcf | wc -l 
-# 106
+grep -v "^#" 5_vc/SRR6922276_SNP_raw.vcf | wc -l 
+# 105
 
-grep -v "^##" 5_vc/SRR6922276_Indel_raw.vcf | wc -l 
-# 15
+grep -v "^#" 5_vc/SRR6922276_Indel_raw.vcf | wc -l 
+# 14
 ```
 
 9. Filtering Variants (SNPs and Indels)
