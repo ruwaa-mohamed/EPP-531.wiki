@@ -8,4 +8,4 @@ Welcome to the EPP-531 wiki!
 
 [[Day 3 Homework (Ant)]]
 
-[Day 3&4 in class (Cacao)](https://github.com/ruwaa-mohamed/EPP-531/wiki/Day-3&4-in class-(Cacao))
+[Day 3&4 in class (Cacao)](https://github.com/ruwaa-mohamed/EPP-531/wiki/Day-3&4-in-class-(Cacao))
