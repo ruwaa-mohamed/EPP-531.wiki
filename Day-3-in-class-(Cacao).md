@@ -6,6 +6,7 @@ cd /pickett_shared/teaching/EPP531_May2022/analyses/rmohame2/cacao
 2. Loading Packages
 ```
 spack load samtools@1.9%gcc@8.4.1
+spack load /3gzrtef
 ```
 
 3. Indexing BAM files
@@ -25,4 +26,22 @@ cd ..
 
 5. Alignment Metrices Using Picard
 ```
+java -jar /pickett_centaur/software/picard-2.27.1/picard.jar CollectAlignmentSummaryMetrics \
+        R=genome/Theobroma_cacao_criollo_chr.v2.0.fna \
+        INPUT=4_bwa/SRR7774164_sorted_dup_reads.bam \
+        OUTPUT=4_bwa/SRR7774164_Alignment_metrics.txt
+```
+
+6. Variant Calling
+```
+mkdir 5_vc
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R genome/Theobroma_cacao_criollo_chr.v2.0.fna
+
+samtools faidx genome/Theobroma_cacao_criollo_chr.v2.0.fna ## [E::fai_build3_core] Failed to open FASTA index genome/Theobroma_cacao_criollo_chr.v2.0.fna.fai : Permission denied
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+        -R genome/Theobroma_cacao_criollo_chr.v2.0.fna \
+        -I 4_bwa/SRR7774164_sorted_dup_reads.bam \
+        -O 5_vc/SRR7774164_Variant_raw.vcf
 ```
