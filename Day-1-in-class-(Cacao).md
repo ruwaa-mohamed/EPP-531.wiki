@@ -1,4 +1,3 @@
-### In class part (Theobroma cacao)
 1. Create a new repo
 ```
 cd /pickett_shared/teaching/EPP531_May2022/analyses/
