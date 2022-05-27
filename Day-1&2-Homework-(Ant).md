@@ -17,19 +17,19 @@ spack load fastqc
 spack load py-multiqc
 ```
 
-4. Raw data QC
+### 4. Raw data QC
 ```
 mkdir 2_qc
 fastqc -t 6 -o 2_qc/ 1_raw/SRR6922276_1.fastq
 ```
 
-5. Skewer for QC
+### 5. Filtering by Skewer 
 ```
 mkdir 3_trimmed
 /pickett_centaur/software/skewer/skewer -t 6 -l 50 -Q 20 1_raw/SRR6922276_1.fastq -o 3_trimmed/SRR6922276 >& 3_trimmed/SRR6922276.trim.output
 ```
 
-6. Trimmed data QC
+### 6. Trimmed data QC
 ```
 fastqc -t 6 -o 2_qc/ 3_trimmed/SRR6922276-trimmed.fastq
 ```
