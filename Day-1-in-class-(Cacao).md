@@ -40,7 +40,7 @@ fastqc -t 6 -o 2_qc 3_trimmed/SRR7774164-trimmed-pair*.fastq
 
 7. MultiQC (All samples from all participants)
 ```
-multiqc 2_qc/.
+multiqc -o 2_qc/ 2_qc/.
 # multiqc ../../fastqc_reports/
 # multiqc ../../fastqc_trimmed_data/
 ```
